@@ -10,7 +10,8 @@
 </picture>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/mohak-purwar-ba3552240/"><img src="https://img.shields.io/badge/LinkedIn-mohak--purwar-2F7D5B?style=flat-square&labelColor=1D2B3A" alt="LinkedIn"></a>
+  <a href="https://mohakpurwar.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-mohakpurwar.vercel.app-2F7D5B?style=flat-square&labelColor=1D2B3A" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/mohakpurwar"><img src="https://img.shields.io/badge/LinkedIn-mohakpurwar-2F7D5B?style=flat-square&labelColor=1D2B3A" alt="LinkedIn"></a>
   <a href="https://x.com/MohakPurwar"><img src="https://img.shields.io/badge/X-%40MohakPurwar-2F7D5B?style=flat-square&labelColor=1D2B3A" alt="X"></a>
   <a href="https://instagram.com/mohakpurwar"><img src="https://img.shields.io/badge/Instagram-mohakpurwar-2F7D5B?style=flat-square&labelColor=1D2B3A" alt="Instagram"></a>
   <a href="https://paypal.me/MohakPurwar"><img src="https://img.shields.io/badge/PayPal-buy_me_a_chai-2F7D5B?style=flat-square&labelColor=1D2B3A" alt="Buy me a chai on PayPal"></a>
