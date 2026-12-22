@@ -36,14 +36,16 @@ const EXCLUDE = new Set(
 
 const THEMES = {
   light: {
-    paper: "#EAF1E4", rule: "#C9D9E7", head: "#9DB3C8", margin: "#D98276",
-    ink: "#1D2B3A", soft: "#3B4A58", pencil: "#6E7A84", dots: "#A3AEA8",
-    up: "#2F7D5B", down: "#B5483D", gap: "#EAF1E4",
+    paper: "#FFFFFF", rule: "#F2F2F2", head: "#EAEAEA", margin: "#FFFFFF",
+    ink: "#000000", soft: "#444444", pencil: "#8F8F8F", dots: "#D4D4D4",
+    up: "#000000", down: "#8F8F8F", gap: "#FFFFFF", border: "#EAEAEA",
+    shades: ["#000000", "#333333", "#555555", "#777777", "#999999", "#BBBBBB", "#DDDDDD"],
   },
   dark: {
-    paper: "#14211B", rule: "#22364A", head: "#3A5568", margin: "#8A4A43",
-    ink: "#E9F0E7", soft: "#B7C5BB", pencil: "#8A9C92", dots: "#4C6157",
-    up: "#7CCB9F", down: "#E58A7B", gap: "#14211B",
+    paper: "#000000", rule: "#141414", head: "#2E2E2E", margin: "#000000",
+    ink: "#EDEDED", soft: "#C4C4C4", pencil: "#7C7C7C", dots: "#3A3A3A",
+    up: "#EDEDED", down: "#7C7C7C", gap: "#000000", border: "#2E2E2E",
+    shades: ["#EDEDED", "#C4C4C4", "#9E9E9E", "#7C7C7C", "#5C5C5C", "#3F3F3F", "#2A2A2A"],
   },
 };
 
@@ -309,10 +311,10 @@ function paper(W, H, t) {
   let rules = "";
   for (let y = 108; y < H - 4; y += 30) rules += `M0 ${y}.5H${W}`;
   return (
-    `<rect width="${W}" height="${H}" rx="14" fill="${t.paper}"/>` +
+    `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="12" fill="${t.paper}" stroke="${t.border}"/>` +
     `<path d="${rules}" stroke="${t.rule}" stroke-width="1"/>` +
     `<path d="M0 62.5H${W}M0 66.5H${W}" stroke="${t.head}" stroke-width="1"/>` +
-    `<path d="M32.5 0V${H}M37.5 0V${H}" stroke="${t.margin}" stroke-width="1.2"/>`
+    ""
   );
 }
 
@@ -414,6 +416,7 @@ function statementCard(s, theme, asOf) {
 function languagesCard(s, theme) {
   const t = THEMES[theme];
   const svg = new Svg("l");
+  s = { ...s, languages: s.languages.map((l, i) => ({ ...l, color: t.shades[i % t.shades.length] })) };
   let body = paper(W, H, t);
   body += svg.text("Language allocation", { face: "semi", size: 20, x: 52, y: 46, fill: t.ink });
   body += svg.text("by code size", { size: 13, x: W - 26, y: 46, anchor: "end", fill: t.pencil });

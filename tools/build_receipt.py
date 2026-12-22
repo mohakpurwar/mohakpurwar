@@ -8,6 +8,7 @@ import os
 import sys
 
 import barcode
+from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(__file__))
 from typeset import Doc, Face, FONT_DIR
@@ -16,7 +17,7 @@ from geom import pct
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 os.makedirs(OUT, exist_ok=True)
 
-MM = f"{FONT_DIR}/martian-mono/package/files/martian-mono-latin-%d-normal.woff2"
+MM = f"{FONT_DIR}/geist-mono/package/files/geist-mono-latin-%d-normal.woff2"
 REG = Face("mm400", MM % 400)
 BOLD = Face("mm700", MM % 700)
 LIGHT = Face("mm300", MM % 300)
@@ -25,10 +26,10 @@ CW = 460                      # canvas width
 PW = 392                      # paper width
 PX = (CW - PW) / 2            # paper x
 PAD = 26
-INK = "#232326"
-FADED = "#66666E"
-PAPER = "#FBFBF7"
-EDGE = "#DEDED6"
+INK = "#000000"
+FADED = "#666666"
+PAPER = "#FFFFFF"
+EDGE = "#EAEAEA"
 
 CYCLE = 20.0
 PRINT_START = 0.7
@@ -40,18 +41,20 @@ MOVE = 0.13
 
 # ---- what the receipt says: edit these, then run python3 tools/build_receipt.py ----
 # Each line holds about 33 characters (label + value); an empty label continues the line above.
-HEADER = ["MOHAK PURWAR", "full-stack developer", "est. 2022, India"]
-TOTAL = ("TOTAL", "open to freelance")
+HEADER = ["MOHAK PURWAR", "SDE, DevOps & cloud", "Mumbai, India"]
+TOTAL = ("TOTAL", "build, deploy, scale")
 THANKS = "Thanks for visiting!"
 BARCODE = "github.com/mohakpurwar"   # encoded as a real, scannable Code 128 barcode
 ITEMS = [
-    ("Stack", "MERN, MEAN"),
-    ("Lately", "Next.js, TypeScript"),
-    ("Cloud, DevOps", "AWS, Docker, K8s"),
-    ("Calculators built", "56+"),
-    ("Now building", "Finstyra"),
-    ("", "RupeeUncle"),
-    ("Learning", "AI engineering"),
+    ("Now", "SDE, Bank of America"),
+    ("Before", "SDE intern, UIDAI"),
+    ("Cloud", "AWS, GCP, EKS"),
+    ("Ships with", "Docker, K8s, Helm"),
+    ("Infra as code", "Terraform, Ansible"),
+    ("Watches", "Prometheus, Grafana"),
+    ("Backend", "Java, Python, Node"),
+    ("Side projects", "Finstyra"),
+    ("", "Hire Alpha"),
     ("Tabs or spaces", "tabs"),
 ]
 # ----------------------------------------------------------------------------------
@@ -211,12 +214,12 @@ def build():
     # ---- printer ----
     dev_x, dev_w = 14, CW - 28
     printer = (
-        f'<rect x="{dev_x}" y="{slot_y - 10}" width="{dev_w}" height="60" rx="14" fill="#2A3038"/>'
-        f'<rect x="{dev_x}" y="{slot_y - 10}" width="{dev_w}" height="20" rx="10" fill="#353C45"/>'
-        f'<rect x="{PX - 10}" y="{slot_y - 3}" width="{PW + 20}" height="7" rx="3.5" fill="#101317"/>'
-        f'<rect x="{dev_x + 26}" y="{slot_y + 26}" width="84" height="8" rx="4" fill="#20252B"/>'
-        f'<circle cx="{dev_x + dev_w - 34}" cy="{slot_y + 30}" r="4.5" fill="#1C3A2B"/>'
-        f'<g class="led-print"><circle class="blink" cx="{dev_x + dev_w - 34}" cy="{slot_y + 30}" r="4.5" fill="#5CC48E"/></g>'
+        f'<rect x="{dev_x}" y="{slot_y - 10}" width="{dev_w}" height="60" rx="14" fill="#1A1A1A"/>'
+        f'<rect x="{dev_x}" y="{slot_y - 10}" width="{dev_w}" height="20" rx="10" fill="#262626"/>'
+        f'<rect x="{PX - 10}" y="{slot_y - 3}" width="{PW + 20}" height="7" rx="3.5" fill="#000000"/>'
+        f'<rect x="{dev_x + 26}" y="{slot_y + 26}" width="84" height="8" rx="4" fill="#111111"/>'
+        f'<circle cx="{dev_x + dev_w - 34}" cy="{slot_y + 30}" r="4.5" fill="#3A3A3A"/>'
+        f'<g class="led-print"><circle class="blink" cx="{dev_x + dev_w - 34}" cy="{slot_y + 30}" r="4.5" fill="#EDEDED"/></g>'
     )
 
     shadow = f'<path d="{paper_d}" transform="translate(3 4)" fill="#14141A" opacity=".10"/>'
@@ -232,7 +235,7 @@ def build():
     desc = (", ".join(HEADER) + ". " + ". ".join(lines) + f". {TOTAL[0].title()}: {TOTAL[1]}. {THANKS}")
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{CW}" height="{H}" viewBox="0 0 {CW} {H}" role="img" aria-labelledby="t d">'
-        f'<title id="t">{title}</title><desc id="d">{desc}</desc>'
+        f'<title id="t">{escape(title)}</title><desc id="d">{escape(desc)}</desc>'
         f'<style>{"".join(css)}</style>'
         f'<defs><clipPath id="slot"><rect x="0" y="0" width="{CW}" height="{slot_y}"/></clipPath>{doc.defs_svg()}</defs>'
         f'<g clip-path="url(#slot)"><g class="paper">{shadow}{paper}{"".join(body)}</g></g>'

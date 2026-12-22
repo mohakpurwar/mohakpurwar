@@ -1,66 +1,82 @@
 <!--
-  The header and receipt live in assets/. The stats cards and the snake are
-  rebuilt every day by .github/workflows/profile-assets.yml and published to
-  the `output` branch, so nothing here depends on a third-party stats server.
+  Header and receipt: assets/ (rebuild with tools/). Stats cards and snake are
+  rebuilt daily by .github/workflows/profile-assets.yml into the `output` branch.
 -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/header-dark.svg">
-  <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/header-light.svg" width="100%" alt="Mohak Purwar. Full-stack developer from India. I build web apps, mostly ones that do math with money.">
+  <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/header-light.svg" width="100%" alt="Mohak Purwar. SDE at Bank of America: DevOps, cloud, backend. I build backend systems, then deploy and scale them.">
 </picture>
 
 <p align="center">
-  <a href="https://mohakpurwar.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-mohakpurwar.vercel.app-2F7D5B?style=flat-square&labelColor=1D2B3A" alt="Portfolio"></a>
-  <a href="https://www.linkedin.com/in/mohakpurwar"><img src="https://img.shields.io/badge/LinkedIn-mohakpurwar-2F7D5B?style=flat-square&labelColor=1D2B3A" alt="LinkedIn"></a>
-  <a href="https://x.com/MohakPurwar"><img src="https://img.shields.io/badge/X-%40MohakPurwar-2F7D5B?style=flat-square&labelColor=1D2B3A" alt="X"></a>
-  <a href="https://instagram.com/mohakpurwar"><img src="https://img.shields.io/badge/Instagram-mohakpurwar-2F7D5B?style=flat-square&labelColor=1D2B3A" alt="Instagram"></a>
-  <a href="https://paypal.me/MohakPurwar"><img src="https://img.shields.io/badge/PayPal-buy_me_a_chai-2F7D5B?style=flat-square&labelColor=1D2B3A" alt="Buy me a chai on PayPal"></a>
+  <a href="https://mohakpurwar.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Portfolio-ededed?style=flat-square&logo=vercel&logoColor=000000"><img src="https://img.shields.io/badge/Portfolio-000000?style=flat-square&logo=vercel&logoColor=ffffff" alt="Portfolio"></picture></a>
+  <a href="https://www.linkedin.com/in/mohakpurwar"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/LinkedIn-ededed?style=flat-square"><img src="https://img.shields.io/badge/LinkedIn-000000?style=flat-square" alt="LinkedIn"></picture></a>
+  <a href="mailto:er.mohakpurwar@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Email-ededed?style=flat-square&logo=gmail&logoColor=000000"><img src="https://img.shields.io/badge/Email-000000?style=flat-square&logo=gmail&logoColor=ffffff" alt="Email"></picture></a>
+  <a href="https://leetcode.com/u/mohakpurwar72/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/LeetCode-ededed?style=flat-square&logo=leetcode&logoColor=000000"><img src="https://img.shields.io/badge/LeetCode-000000?style=flat-square&logo=leetcode&logoColor=ffffff" alt="LeetCode"></picture></a>
+  <a href="https://x.com/MohakPurwar"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/X-ededed?style=flat-square&logo=x&logoColor=000000"><img src="https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=ffffff" alt="X"></picture></a>
 </p>
 
 ## About
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/receipt.svg" width="400" alt="A receipt printing out: Mohak Purwar, full-stack developer, est. 2022, India. Stack: MERN, MEAN. Lately: Next.js, TypeScript. Cloud, DevOps: AWS, Docker, K8s. Calculators built: 56+. Now building: Finstyra, RupeeUncle. Learning: AI engineering. Tabs or spaces: tabs. Total: open to freelance.">
+  <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/receipt.svg" width="400" alt="A receipt printing out: Mohak Purwar, SDE, DevOps and cloud, Mumbai. Now: SDE at Bank of America. Before: SDE intern at UIDAI. Cloud: AWS, GCP, EKS. Ships with Docker, Kubernetes, Helm. Infrastructure as code: Terraform, Ansible. Watches: Prometheus, Grafana. Backend: Java, Python, Node. Side projects: Finstyra, Hire Alpha.">
 </p>
 
-- I've been building for the web since 2022, mostly on the MERN and MEAN stacks, and lately with Next.js and TypeScript.
-- **Finstyra**: free financial calculators plus loan, insurance and investment comparisons for the US and Europe.
-- **RupeeUncle**: 56+ verified calculators for money decisions in India.
-- I'm learning AI engineering (ML, GenAI and MLOps), one module at a time.
-- Ask me about MERN, MEAN, Next.js, or why a loan calculator is off by a rupee.
+- SDE at **Bank of America** in Mumbai, working on DevOps and cloud.
+- Before that, SDE intern at **UIDAI (Aadhaar)** in New Delhi: full-stack Python across backend and databases.
+- I like owning a service end to end, from the API and database to the deployment pipeline and the health metrics.
+
+## Projects
+
+- **[Snip](https://github.com/mohakpurwar/DevOps-Project)**: Node.js URL shortener with PostgreSQL and Redis, deployed to Amazon EKS through a CI/CD pipeline with scanning, tests and autoscaling.
+- **[Web server using Docker](https://github.com/mohakpurwar/web-server-using-docker)**: a small hardened nginx image that serves my portfolio, scanned in CI and published to GHCR.
+- **[Hire Alpha](https://hirealpha.vercel.app/)**: AI job portal built with React, Supabase and Clerk ([code](https://github.com/mohakpurwar/hirealpha)).
+- **[Finstyra](https://finstyra.com)**: free financial calculators, built with Next.js.
+- **[Bowlistry 2.0](https://github.com/mohakpurwar/Bowlistry_2.0)**: food delivery app with React, Express, MongoDB and Razorpay checkout.
+- **[Fleet Fetch](https://fleetfetch.in)** and **[MetaOptimus](https://metaoptimus.in)**: a quick-commerce site and an agency site.
+
+More at [mohakpurwar.vercel.app](https://mohakpurwar.vercel.app/).
 
 ## Stack
 
-<p align="center">
-  <b>Languages</b><br>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=js,ts,python,java,cpp,php&theme=dark">
-    <img src="https://skillicons.dev/icons?i=js,ts,python,java,cpp,php&theme=light" alt="JavaScript, TypeScript, Python, Java, C++, PHP">
-  </picture>
+<p align="center"><b>Cloud &amp; DevOps</b><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/AWS-ededed?style=flat-square&"><img src="https://img.shields.io/badge/AWS-000000?style=flat-square&" alt="AWS"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Google_Cloud-ededed?style=flat-square&logo=googlecloud&logoColor=000000"><img src="https://img.shields.io/badge/Google_Cloud-000000?style=flat-square&logo=googlecloud&logoColor=ffffff" alt="Google Cloud"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Docker-ededed?style=flat-square&logo=docker&logoColor=000000"><img src="https://img.shields.io/badge/Docker-000000?style=flat-square&logo=docker&logoColor=ffffff" alt="Docker"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Kubernetes-ededed?style=flat-square&logo=kubernetes&logoColor=000000"><img src="https://img.shields.io/badge/Kubernetes-000000?style=flat-square&logo=kubernetes&logoColor=ffffff" alt="Kubernetes"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Helm-ededed?style=flat-square&logo=helm&logoColor=000000"><img src="https://img.shields.io/badge/Helm-000000?style=flat-square&logo=helm&logoColor=ffffff" alt="Helm"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Terraform-ededed?style=flat-square&logo=terraform&logoColor=000000"><img src="https://img.shields.io/badge/Terraform-000000?style=flat-square&logo=terraform&logoColor=ffffff" alt="Terraform"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Ansible-ededed?style=flat-square&logo=ansible&logoColor=000000"><img src="https://img.shields.io/badge/Ansible-000000?style=flat-square&logo=ansible&logoColor=ffffff" alt="Ansible"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/GitHub_Actions-ededed?style=flat-square&logo=githubactions&logoColor=000000"><img src="https://img.shields.io/badge/GitHub_Actions-000000?style=flat-square&logo=githubactions&logoColor=ffffff" alt="GitHub Actions"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Jenkins-ededed?style=flat-square&logo=jenkins&logoColor=000000"><img src="https://img.shields.io/badge/Jenkins-000000?style=flat-square&logo=jenkins&logoColor=ffffff" alt="Jenkins"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Prometheus-ededed?style=flat-square&logo=prometheus&logoColor=000000"><img src="https://img.shields.io/badge/Prometheus-000000?style=flat-square&logo=prometheus&logoColor=ffffff" alt="Prometheus"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Grafana-ededed?style=flat-square&logo=grafana&logoColor=000000"><img src="https://img.shields.io/badge/Grafana-000000?style=flat-square&logo=grafana&logoColor=ffffff" alt="Grafana"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Nginx-ededed?style=flat-square&logo=nginx&logoColor=000000"><img src="https://img.shields.io/badge/Nginx-000000?style=flat-square&logo=nginx&logoColor=ffffff" alt="Nginx"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Linux-ededed?style=flat-square&logo=linux&logoColor=000000"><img src="https://img.shields.io/badge/Linux-000000?style=flat-square&logo=linux&logoColor=ffffff" alt="Linux"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Bash-ededed?style=flat-square&logo=gnubash&logoColor=000000"><img src="https://img.shields.io/badge/Bash-000000?style=flat-square&logo=gnubash&logoColor=ffffff" alt="Bash"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Git-ededed?style=flat-square&logo=git&logoColor=000000"><img src="https://img.shields.io/badge/Git-000000?style=flat-square&logo=git&logoColor=ffffff" alt="Git"></picture>
 </p>
 
-<p align="center">
-  <b>Frontend</b><br>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react,nextjs,angular,tailwind,mui,bootstrap,html,css&theme=dark">
-    <img src="https://skillicons.dev/icons?i=react,nextjs,angular,tailwind,mui,bootstrap,html,css&theme=light" alt="React, Next.js, Angular, Tailwind CSS, Material UI, Bootstrap, HTML, CSS">
-  </picture>
+<p align="center"><b>Backend &amp; databases</b><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Java-ededed?style=flat-square&logo=openjdk&logoColor=000000"><img src="https://img.shields.io/badge/Java-000000?style=flat-square&logo=openjdk&logoColor=ffffff" alt="Java"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Python-ededed?style=flat-square&logo=python&logoColor=000000"><img src="https://img.shields.io/badge/Python-000000?style=flat-square&logo=python&logoColor=ffffff" alt="Python"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Node.js-ededed?style=flat-square&logo=nodedotjs&logoColor=000000"><img src="https://img.shields.io/badge/Node.js-000000?style=flat-square&logo=nodedotjs&logoColor=ffffff" alt="Node.js"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Express-ededed?style=flat-square&logo=express&logoColor=000000"><img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=ffffff" alt="Express"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/PostgreSQL-ededed?style=flat-square&logo=postgresql&logoColor=000000"><img src="https://img.shields.io/badge/PostgreSQL-000000?style=flat-square&logo=postgresql&logoColor=ffffff" alt="PostgreSQL"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/MongoDB-ededed?style=flat-square&logo=mongodb&logoColor=000000"><img src="https://img.shields.io/badge/MongoDB-000000?style=flat-square&logo=mongodb&logoColor=ffffff" alt="MongoDB"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Redis-ededed?style=flat-square&logo=redis&logoColor=000000"><img src="https://img.shields.io/badge/Redis-000000?style=flat-square&logo=redis&logoColor=ffffff" alt="Redis"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/C%2B%2B-ededed?style=flat-square&logo=cplusplus&logoColor=000000"><img src="https://img.shields.io/badge/C%2B%2B-000000?style=flat-square&logo=cplusplus&logoColor=ffffff" alt="C++"></picture>
 </p>
 
-<p align="center">
-  <b>Backend</b><br>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nodejs,express,nestjs,flask,graphql,mongodb,postgres,mysql,redis&theme=dark">
-    <img src="https://skillicons.dev/icons?i=nodejs,express,nestjs,flask,graphql,mongodb,postgres,mysql,redis&theme=light" alt="Node.js, Express, NestJS, Flask, GraphQL, MongoDB, PostgreSQL, MySQL, Redis">
-  </picture>
-</p>
-
-<p align="center">
-  <b>Cloud &amp; DevOps</b><br>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=aws,gcp,azure,docker,kubernetes,jenkins,githubactions,linux,git,vercel&theme=dark">
-    <img src="https://skillicons.dev/icons?i=aws,gcp,azure,docker,kubernetes,jenkins,githubactions,linux,git,vercel&theme=light" alt="AWS, Google Cloud, Azure, Docker, Kubernetes, Jenkins, GitHub Actions, Linux, Git, Vercel">
-  </picture>
+<p align="center"><b>Frontend</b><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/React-ededed?style=flat-square&logo=react&logoColor=000000"><img src="https://img.shields.io/badge/React-000000?style=flat-square&logo=react&logoColor=ffffff" alt="React"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Next.js-ededed?style=flat-square&logo=nextdotjs&logoColor=000000"><img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=ffffff" alt="Next.js"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/TypeScript-ededed?style=flat-square&logo=typescript&logoColor=000000"><img src="https://img.shields.io/badge/TypeScript-000000?style=flat-square&logo=typescript&logoColor=ffffff" alt="TypeScript"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/JavaScript-ededed?style=flat-square&logo=javascript&logoColor=000000"><img src="https://img.shields.io/badge/JavaScript-000000?style=flat-square&logo=javascript&logoColor=ffffff" alt="JavaScript"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Tailwind_CSS-ededed?style=flat-square&logo=tailwindcss&logoColor=000000"><img src="https://img.shields.io/badge/Tailwind_CSS-000000?style=flat-square&logo=tailwindcss&logoColor=ffffff" alt="Tailwind CSS"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/HTML-ededed?style=flat-square&logo=html5&logoColor=000000"><img src="https://img.shields.io/badge/HTML-000000?style=flat-square&logo=html5&logoColor=ffffff" alt="HTML"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/CSS-ededed?style=flat-square&logo=css&logoColor=000000"><img src="https://img.shields.io/badge/CSS-000000?style=flat-square&logo=css&logoColor=ffffff" alt="CSS"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Figma-ededed?style=flat-square&logo=figma&logoColor=000000"><img src="https://img.shields.io/badge/Figma-000000?style=flat-square&logo=figma&logoColor=ffffff" alt="Figma"></picture>
 </p>
 
 ## Activity
@@ -68,7 +84,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/output/statement-dark.svg">
-    <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/output/statement-light.svg" width="49%" alt="Account statement: contributions this year and all time, commits, pull requests, stars earned, current and longest streak, and the last 30 days">
+    <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/output/statement-light.svg" width="49%" alt="Account statement: contributions, commits, pull requests, stars and streaks">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/output/languages-dark.svg">
@@ -82,5 +98,5 @@
 </picture>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=mohakpurwar&label=profile%20views&color=2F7D5B&style=flat-square" alt="Profile views">
+  <img src="https://komarev.com/ghpvc/?username=mohakpurwar&label=profile%20views&color=000000&style=flat-square" alt="Profile views">
 </p>

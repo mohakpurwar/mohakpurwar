@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Downloads the three OFL fonts the build scripts trace into outlines.
+# Downloads the Geist fonts (OFL) the build scripts trace into outlines.
 # They land in tools/.fonts (git-ignored); nothing is installed system-wide.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -12,7 +12,6 @@ fetch() { # npm package, folder name
   tar -xzf "$tgz" -C "$2"
   rm -f "$tgz"
 }
-fetch @fontsource-variable/archivo@5.3.1 archivo
-fetch @fontsource/kalam@5.3.1 kalam
-fetch @fontsource/martian-mono@5.3.1 martian-mono
+fetch @fontsource/geist-sans@5 geist-sans
+fetch @fontsource/geist-mono@5 geist-mono
 echo "Fonts ready in tools/.fonts"

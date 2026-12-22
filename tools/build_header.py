@@ -14,8 +14,8 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 
 # ---- words on the header: edit these, then run python3 tools/build_header.py ----
 NAME = "Mohak Purwar"
-LINE_1 = "Full-stack developer from India."
-LINE_2 = "I build web apps, mostly ones that do math with money."
+LINE_1 = "SDE at Bank of America: DevOps, cloud, backend."
+LINE_2 = "I build backend systems, then deploy and scale them."
 YEARS = [2022, 2023, 2024, 2025, "now"]
 # ----------------------------------------------------------------------------
 os.makedirs(OUT, exist_ok=True)
@@ -30,16 +30,16 @@ EASE = (0.45, 0.0, 0.25, 1.0)
 
 THEMES = {
     "light": dict(
-        paper="#EAF1E4", rule="#BCD0E2", margin="#D98276", column="#CFDCCA",
-        name="#1D2B3A", desc="#3B4A58", year="#6E7A84", axis="#9FB0A6",
-        curve="#2F7D5B", area="#2F7D5B", area_op=0.10, pencil="#707C86",
-        hole="#D9E3D2", ring="#EAF1E4",
+        paper="#FFFFFF", rule="#F2F2F2", margin="#F2F2F2", column="#F2F2F2",
+        name="#000000", desc="#666666", year="#8F8F8F", axis="#D4D4D4",
+        curve="#000000", area="#000000", area_op=0.05, pencil="#8F8F8F",
+        hole="#FFFFFF", ring="#FFFFFF", border="#EAEAEA",
     ),
     "dark": dict(
-        paper="#14211B", rule="#26394A", margin="#8A4A43", column="#1F3128",
-        name="#E9F0E7", desc="#B7C5BB", year="#8A9C92", axis="#3B5246",
-        curve="#7CCB9F", area="#7CCB9F", area_op=0.10, pencil="#93A69C",
-        hole="#0E1813", ring="#14211B",
+        paper="#000000", rule="#141414", margin="#141414", column="#141414",
+        name="#EDEDED", desc="#A1A1A1", year="#7C7C7C", axis="#333333",
+        curve="#EDEDED", area="#EDEDED", area_op=0.06, pencil="#7C7C7C",
+        hole="#000000", ring="#000000", border="#2E2E2E",
     ),
 }
 
@@ -51,14 +51,14 @@ def build(theme):
     out = []
 
     # ---------- paper ----------
-    holes = [(46, 90), (46, 180), (46, 270)]
+    holes = []
     hole_r = 9
     mask = (
         '<mask id="paper-mask"><rect width="100%" height="100%" rx="18" fill="#fff"/>'
         + "".join(f'<circle cx="{x}" cy="{y}" r="{hole_r}" fill="#000"/>' for x, y in holes)
         + "</mask>"
     )
-    paper = [f'<rect width="{W}" height="{H}" rx="18" fill="{c["paper"]}"/>']
+    paper = [f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="12" fill="{c["paper"]}" stroke="{c["border"]}"/>']
     # horizontal ledger rules
     for y in range(60, H - 10, 30):
         paper.append(f'<path d="M0 {y}.5H{W}" stroke="{c["rule"]}" stroke-width="1"/>')
@@ -74,7 +74,7 @@ def build(theme):
 
     # ---------- type ----------
     tx = 116
-    out.append(doc.text(F["nameX"], NAME, 80, tx, 150, fill=c["name"]))
+    out.append(doc.text(F["nameX"], NAME, 84, tx, 150, fill=c["name"]))
     out.append(doc.text(F["reg"], LINE_1, 27, tx, 210, fill=c["desc"]))
     out.append(doc.text(F["reg"], LINE_2, 27, tx, 240, fill=c["desc"]))
 
@@ -156,9 +156,9 @@ def build(theme):
 
     # pencil note: the compound interest formula, written beside the curve
     note_x, note_y = 858, 112
-    note = doc.text(F["kalam"], "A = P(1 + r)", 30, note_x, note_y, fill=c["pencil"])
-    nw = F["kalam"].width("A = P(1 + r)", 30)
-    sup = doc.text(F["kalam"], "n", 20, note_x + nw + 2, note_y - 14, fill=c["pencil"])
+    note = doc.text(F["kalam"], "A = P(1 + r)", 24, note_x, note_y, fill=c["pencil"])
+    nw = F["kalam"].width("A = P(1 + r)", 24)
+    sup = doc.text(F["kalam"], "n", 16, note_x + nw + 2, note_y - 11, fill=c["pencil"])
     # a quick pencil arrow from the note toward the curve
     ax0, ay0 = note_x + 112, note_y + 16
     ax1, ay1 = note_x + 168, note_y + 48
@@ -168,7 +168,7 @@ def build(theme):
         f'<path d="M{ax1 - 12} {ay1 - 9} L{ax1} {ay1} L{ax1 - 13} {ay1 + 5}" '
         f'fill="none" stroke="{c["pencil"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
     )
-    note_g = f'<g class="note" transform="rotate(-5 {note_x} {note_y})">{note}{sup}{arrow}</g>'
+    note_g = f'<g class="note" transform="translate(0 0)">{note}{sup}{arrow}</g>'
 
     title = NAME
     desc = (f"{LINE_1} {LINE_2} A compound-growth curve plots itself across ledger paper "

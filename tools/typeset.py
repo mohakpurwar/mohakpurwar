@@ -133,13 +133,12 @@ class Doc:
 
 
 def load_faces():
-    A = f"{FONT_DIR}/archivo/package/files/archivo-latin-wdth-normal.woff2"
-    K = f"{FONT_DIR}/kalam/package/files"
-    faces = {
-        "nameX": Face("nameX", A, {"wght": 800, "wdth": 125}),
-        "semi": Face("semi", A, {"wght": 600, "wdth": 100}),
-        "reg": Face("reg", A, {"wght": 400, "wdth": 100}),
-        "med": Face("med", A, {"wght": 500, "wdth": 100}),
-        "kalam": Face("kalam", f"{K}/kalam-latin-400-normal.woff2"),
+    G = f"{FONT_DIR}/geist-sans/package/files/geist-sans-latin-%d-normal.woff2"
+    M = f"{FONT_DIR}/geist-mono/package/files/geist-mono-latin-%d-normal.woff2"
+    return {
+        "nameX": Face("nameX", G % 700),
+        "semi": Face("semi", G % 600),
+        "reg": Face("reg", G % 400),
+        "med": Face("med", G % 500),
+        "kalam": Face("kalam", M % 400),
     }
-    return faces
