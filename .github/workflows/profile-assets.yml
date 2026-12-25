@@ -1,0 +1,62 @@
+name: Profile assets
+
+# Rebuilds the stats cards and the contribution snake, then publishes them to
+# the `output` branch that README.md points at.
+
+on:
+  schedule:
+    - cron: "41 20 * * *" # every day, 02:11 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-assets.yml"
+      - ".github/scripts/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-assets
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Build statement and language cards
+        run: node .github/scripts/profile-cards.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+          OUT_DIR: dist
+          CARD_TIMEZONE: Asia/Kolkata
+          # Leave languages out of the allocation card, e.g. "HTML,Jupyter Notebook"
+          EXCLUDE_LANGS: ""
+
+      - name: Build contribution snake
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-light.svg?color_snake=#000000&color_dots=#F2F2F2,#C4C4C4,#8F8F8F,#555555,#1F1F1F
+            dist/snake-dark.svg?color_snake=#EDEDED&color_dots=#141414,#3A3A3A,#6B6B6B,#A1A1A1,#EDEDED
+
+      - name: Publish to the output branch
+        working-directory: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b output
+          git add -A
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Update profile assets"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
