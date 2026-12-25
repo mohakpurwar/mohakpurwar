@@ -35,12 +35,32 @@
 
 ## Projects
 
-- **[Snip](https://github.com/mohakpurwar/DevOps-Project)**: Node.js URL shortener with PostgreSQL and Redis, deployed to Amazon EKS through a CI/CD pipeline with scanning, tests and autoscaling.
-- **[Web server using Docker](https://github.com/mohakpurwar/web-server-using-docker)**: a small hardened nginx image that serves my portfolio, scanned in CI and published to GHCR.
-- **[Hire Alpha](https://hirealpha.vercel.app/)**: AI job portal built with React, Supabase and Clerk ([code](https://github.com/mohakpurwar/hirealpha)).
-- **[Finstyra](https://finstyra.com)**: free financial calculators, built with Next.js.
-- **[Bowlistry 2.0](https://github.com/mohakpurwar/Bowlistry_2.0)**: food delivery app with React, Express, MongoDB and Razorpay checkout.
-- **[Fleet Fetch](https://fleetfetch.in)** and **[MetaOptimus](https://metaoptimus.in)**: a quick-commerce site and an agency site.
+<p align="center">
+  <a href="https://github.com/mohakpurwar/DevOps-Project"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/projects/snip-dark.svg">
+    <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/projects/snip-light.svg" width="49%" alt="Snip">
+  </picture></a>
+  <a href="https://github.com/mohakpurwar/web-server-using-docker"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/projects/web-server-dark.svg">
+    <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/projects/web-server-light.svg" width="49%" alt="Web server using Docker">
+  </picture></a>
+  <a href="https://hirealpha.vercel.app/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/projects/hire-alpha-dark.svg">
+    <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/projects/hire-alpha-light.svg" width="49%" alt="Hire Alpha">
+  </picture></a>
+  <a href="https://finstyra.com"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/projects/finstyra-dark.svg">
+    <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/projects/finstyra-light.svg" width="49%" alt="Finstyra">
+  </picture></a>
+  <a href="https://github.com/mohakpurwar/Bowlistry_2.0"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/projects/bowlistry-dark.svg">
+    <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/projects/bowlistry-light.svg" width="49%" alt="Bowlistry 2.0">
+  </picture></a>
+  <a href="https://fleetfetch.in"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/projects/fleet-fetch-dark.svg">
+    <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/projects/fleet-fetch-light.svg" width="49%" alt="Fleet Fetch">
+  </picture></a>
+</p>
 
 More at [mohakpurwar.vercel.app](https://mohakpurwar.vercel.app/).
 
@@ -88,24 +108,14 @@ More at [mohakpurwar.vercel.app](https://mohakpurwar.vercel.app/).
 
 ## Live dashboard
 
-<a href="https://github.com/mohakpurwar/mohakpurwar/tree/main/dashboard">
-  <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/dashboard.png" width="100%" alt="Dashboard built with Astryx: live GitHub numbers, 30-day activity, languages, experience, stack and projects">
-</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/output/dashboard-dark.svg">
+  <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/output/dashboard-light.svg" width="100%" alt="Live dashboard: contributions, commits, streaks, stars, pull requests, repos, last 30 days and languages, refreshed daily">
+</picture>
 
-Built with [Astryx](https://github.com/meta/astryx), Meta's React design system. The numbers refresh daily from the GitHub API.
+<sub>Refreshed every day by GitHub Actions. The interactive version is built with <a href="https://github.com/meta/astryx">Astryx</a> in <a href="https://github.com/mohakpurwar/mohakpurwar/tree/main/dashboard"><code>dashboard/</code></a>.</sub>
 
 ## Activity
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/output/statement-dark.svg">
-    <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/output/statement-light.svg" width="49%" alt="Account statement: contributions, commits, pull requests, stars and streaks">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/output/languages-dark.svg">
-    <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/output/languages-light.svg" width="49%" alt="Language allocation across public repositories, by code size">
-  </picture>
-</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/output/snake-dark.svg">
