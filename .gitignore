@@ -1,3 +1,4 @@
-tools/.fonts/
 __pycache__/
 dist/
+node_modules/
+tools/.fonts/

@@ -16,7 +16,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
 NAME = "Mohak Purwar"
 LINE_1 = "SDE at Bank of America: DevOps, cloud, backend."
 LINE_2 = "I build backend systems, then deploy and scale them."
-YEARS = [2022, 2023, 2024, 2025, "now"]
+YEARS = [2022, 2023, 2024, 2025, 2026, 2027]
 # ----------------------------------------------------------------------------
 os.makedirs(OUT, exist_ok=True)
 

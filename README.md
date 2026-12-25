@@ -26,6 +26,13 @@
 - Before that, SDE intern at **UIDAI (Aadhaar)** in New Delhi: full-stack Python across backend and databases.
 - I like owning a service end to end, from the API and database to the deployment pipeline and the health metrics.
 
+## How I ship
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/pipeline-dark.svg">
+  <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/pipeline-light.svg" width="100%" alt="A CI/CD pipeline looping: commit, build, test, scan, deploy with Helm, monitor with Prometheus">
+</picture>
+
 ## Projects
 
 - **[Snip](https://github.com/mohakpurwar/DevOps-Project)**: Node.js URL shortener with PostgreSQL and Redis, deployed to Amazon EKS through a CI/CD pipeline with scanning, tests and autoscaling.
@@ -78,6 +85,14 @@ More at [mohakpurwar.vercel.app](https://mohakpurwar.vercel.app/).
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/CSS-ededed?style=flat-square&logo=css&logoColor=000000"><img src="https://img.shields.io/badge/CSS-000000?style=flat-square&logo=css&logoColor=ffffff" alt="CSS"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Figma-ededed?style=flat-square&logo=figma&logoColor=000000"><img src="https://img.shields.io/badge/Figma-000000?style=flat-square&logo=figma&logoColor=ffffff" alt="Figma"></picture>
 </p>
+
+## Live dashboard
+
+<a href="https://github.com/mohakpurwar/mohakpurwar/tree/main/dashboard">
+  <img src="https://raw.githubusercontent.com/mohakpurwar/mohakpurwar/main/assets/dashboard.png" width="100%" alt="Dashboard built with Astryx: live GitHub numbers, 30-day activity, languages, experience, stack and projects">
+</a>
+
+Built with [Astryx](https://github.com/meta/astryx), Meta's React design system. The numbers refresh daily from the GitHub API.
 
 ## Activity
 
