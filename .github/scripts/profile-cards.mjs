@@ -470,6 +470,114 @@ function languagesCard(s, theme) {
   return wrap("Language allocation", desc, css, svg.defs(), body);
 }
 
+
+// ------------------------------------------------------------ dashboard card
+
+function dashboardCard(s, theme, asOf) {
+  const t = THEMES[theme];
+  const svg = new Svg("d");
+  const DW = 1200, DH = 540;
+  const clips = [];
+  let css =
+    ".roll{animation:roll 1.5s cubic-bezier(.16,.84,.3,1) both}" +
+    "@keyframes roll{from{transform:translateY(0)}to{transform:translateY(var(--y))}}" +
+    ".draw{animation:draw 2s .6s cubic-bezier(.45,0,.25,1) forwards}@keyframes draw{to{stroke-dashoffset:0}}" +
+    ".fade{opacity:0;animation:fade .6s 2.4s forwards}@keyframes fade{to{opacity:1}}" +
+    ".bar{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);animation:grow .9s cubic-bezier(.2,.75,.25,1) forwards}@keyframes grow{to{transform:scaleX(1)}}" +
+    ".pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3.2);opacity:0}}" +
+    ".scan{animation:scan 6s linear infinite}@keyframes scan{0%{transform:translateX(0)}100%{transform:translateX(720px)}}" +
+    "@media (prefers-reduced-motion:reduce){.roll{animation:none;transform:translateY(var(--y))}.draw{animation:none;stroke-dashoffset:0!important}.fade{animation:none;opacity:1}.bar{animation:none;transform:none}.pulse,.scan{animation:none;opacity:0}}";
+
+  let grid = "";
+  for (let y = 44; y < DH; y += 44) grid += `M0 ${y}.5H${DW}`;
+  for (let x = 44; x < DW; x += 44) grid += `M${x}.5 0V${DH}`;
+  let body =
+    `<rect x=".5" y=".5" width="${DW - 1}" height="${DH - 1}" rx="14" fill="${t.paper}" stroke="${t.border}"/>` +
+    `<path d="${grid}" stroke="${t.rule}"/>`;
+
+  body += svg.text("Live dashboard", { face: "semi", size: 22, x: 40, y: 50, fill: t.ink });
+  const liveLabel = `live, updated ${asOf}`;
+  const lw = svg.width(liveLabel, "reg", 14);
+  body += svg.text(liveLabel, { size: 14, x: DW - 40, y: 50, anchor: "end", fill: t.pencil });
+  const lx = DW - 40 - lw - 14;
+  body += `<circle class="pulse" cx="${r2(lx)}" cy="45" r="4" fill="${t.ink}"/><circle cx="${r2(lx)}" cy="45" r="4" fill="${t.ink}"/>`;
+
+  const tiles = [
+    [`Contributions in ${s.year}`, s.contributionsYear, ""],
+    ["Commits, all time", s.commitsAll, ""],
+    ["Current streak", s.currentStreak, s.currentStreak === 1 ? "day" : "days"],
+    ["Stars earned", s.stars, ""],
+    ["Contributions, all time", s.contributionsAll, ""],
+    ["Pull requests", s.pullRequests, ""],
+    ["Longest streak", s.longestStreak, s.longestStreak === 1 ? "day" : "days"],
+    ["Public repos", s.publicRepos, ""],
+  ];
+  const tw = (DW - 80 - 3 * 16) / 4, th = 84;
+  tiles.forEach(([label, value, unit], i) => {
+    const col = i % 4, row = Math.floor(i / 4);
+    const x = 40 + col * (tw + 16), y = 76 + row * (th + 14);
+    body += `<rect x="${r2(x)}" y="${y}" width="${r2(tw)}" height="${th}" rx="10" fill="${t.paper}" stroke="${t.border}"/>`;
+    body += svg.text(label, { size: 14, x: x + 18, y: y + 28, fill: t.pencil });
+    const v = fmt.format(value);
+    const vw = svg.width(v, "semi", 30, true);
+    const num = svg.odometer(v, { size: 30, x: x + 18 + vw, y: y + 66, fill: t.ink, delay: 0.1 + i * 0.07, clipId: `dc${i}` });
+    clips.push(num.clip);
+    body += num.svg;
+    if (unit) body += svg.text(unit, { size: 15, x: x + 26 + num.width, y: y + 66, fill: t.pencil });
+  });
+
+  // 30-day chart
+  const cx0 = 40, cx1 = 760, cTop = 300, cBot = 500;
+  body += `<rect x="${cx0}" y="276" width="${cx1 - cx0}" height="${DH - 276 - 24}" rx="10" fill="${t.paper}" stroke="${t.border}"/>`;
+  body += svg.text("Last 30 days", { face: "semi", size: 16, x: cx0 + 18, y: 304, fill: t.ink });
+  let deltaTxt = "";
+  if (s.prev30Total) {
+    const pv = Math.round(((s.last30Total - s.prev30Total) / s.prev30Total) * 100);
+    deltaTxt = `   ${pv >= 0 ? "+" : "-"}${Math.abs(pv)}% vs previous 30`;
+  }
+  body += svg.text(`${fmt.format(s.last30Total)} contributions${deltaTxt}`, { size: 14, x: cx1 - 18, y: 304, anchor: "end", fill: t.pencil });
+  const px0 = cx0 + 18, px1 = cx1 - 18, py0 = 330, py1 = 488;
+  const max = Math.max(1, ...s.last30);
+  for (let k = 0; k <= 3; k++) {
+    const y = py1 - ((py1 - py0) * k) / 3;
+    body += `<path d="M${px0} ${r2(y)}H${px1}" stroke="${t.rule}" stroke-width="1"/>`;
+  }
+  const pts = s.last30.map((n, i) => [px0 + ((px1 - px0) * i) / 29, py1 - ((py1 - py0) * n) / max]);
+  let len = 0;
+  for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  const line = pts.map((p, i) => `${i ? "L" : "M"}${r2(p[0])} ${r2(p[1])}`).join("");
+  body += `<clipPath id="chartclip"><rect x="${px0}" y="${py0 - 10}" width="${px1 - px0}" height="${py1 - py0 + 12}"/></clipPath>`;
+  body += `<g clip-path="url(#chartclip)"><rect class="scan" x="${px0 - 60}" y="${py0}" width="60" height="${py1 - py0}" fill="${t.ink}" opacity=".04"/></g>`;
+  body += `<path class="fade" d="${line}L${px1} ${py1}L${px0} ${py1}Z" fill="${t.ink}" fill-opacity=".08"/>`;
+  body += `<path class="draw" d="${line}" fill="none" stroke="${t.ink}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" style="stroke-dasharray:${Math.ceil(len) + 1};stroke-dashoffset:${Math.ceil(len) + 1}"/>`;
+  const [ex, ey] = pts[pts.length - 1];
+  body += `<g class="fade"><circle class="pulse" cx="${r2(ex)}" cy="${r2(ey)}" r="4.5" fill="${t.ink}"/><circle cx="${r2(ex)}" cy="${r2(ey)}" r="4.5" fill="${t.ink}"/></g>`;
+
+  // languages
+  const lx0 = 780, lx1 = DW - 40;
+  body += `<rect x="${lx0}" y="276" width="${lx1 - lx0}" height="${DH - 276 - 24}" rx="10" fill="${t.paper}" stroke="${t.border}"/>`;
+  body += svg.text("Languages", { face: "semi", size: 16, x: lx0 + 18, y: 304, fill: t.ink });
+  body += svg.text("by code size", { size: 14, x: lx1 - 18, y: 304, anchor: "end", fill: t.pencil });
+  const langs = s.languages.slice(0, 6);
+  if (!langs.length) body += svg.text("No public code yet.", { size: 14, x: lx0 + 18, y: 340, fill: t.pencil });
+  langs.forEach((l, i) => {
+    const y = 340 + i * 26;
+    const share = `${(l.share * 100).toFixed(1)}%`;
+    body += svg.text(l.name, { size: 13, x: lx0 + 18, y, fill: t.soft });
+    body += svg.text(share, { face: "semi", size: 13, x: lx1 - 18, y, anchor: "end", fill: t.ink, tab: true });
+    const bx = lx0 + 150, bw = lx1 - 18 - 56 - bx;
+    body += `<rect x="${bx}" y="${y - 8}" width="${r2(bw)}" height="6" rx="3" fill="${t.rule}"/>`;
+    body += `<rect class="bar" x="${bx}" y="${y - 8}" width="${r2(Math.max(3, bw * l.share))}" height="6" rx="3" fill="${t.ink}" style="animation-delay:${r2(0.4 + i * 0.12)}s"/>`;
+  });
+
+  const desc = `Live GitHub dashboard for ${s.login} as of ${asOf}: ${tiles.map(([l, v, u]) => `${l} ${v}${u ? " " + u : ""}`).join("; ")}; ${s.last30Total} contributions in the last 30 days.`;
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${DW}" height="${DH}" viewBox="0 0 ${DW} ${DH}" role="img" aria-labelledby="t d">` +
+    `<title id="t">Live dashboard</title><desc id="d">${escapeXml(desc)}</desc>` +
+    `<style>${css}</style><defs>${clips.join("")}${svg.defs()}</defs>${body}</svg>`
+  );
+}
+
 // --------------------------------------------------------------------- main
 
 const now = new Date();
@@ -481,6 +589,7 @@ await mkdir(OUT, { recursive: true });
 for (const theme of Object.keys(THEMES)) {
   await writeFile(join(OUT, `statement-${theme}.svg`), statementCard(stats, theme, asOf));
   await writeFile(join(OUT, `languages-${theme}.svg`), languagesCard(stats, theme));
+  await writeFile(join(OUT, `dashboard-${theme}.svg`), dashboardCard(stats, theme, asOf));
 }
 await writeFile(join(OUT, "stats.json"), JSON.stringify({ ...stats, asOf }, null, 2));
 console.log(
